@@ -1,9 +1,6 @@
-/* Magic Mirror Test config default weather
- *
- * By fewieden https://github.com/fewieden
- * MIT Licensed.
- */
-let config = require(process.cwd() + "/tests/configs/default.js").configFactory({
+const config = {
+	address: "0.0.0.0",
+	ipWhitelist: [],
 	timeFormat: 12,
 
 	modules: [
@@ -11,13 +8,15 @@ let config = require(process.cwd() + "/tests/configs/default.js").configFactory(
 			module: "weather",
 			position: "bottom_bar",
 			config: {
-				location: "Munich",
-				apiKey: "fake key",
-				initialLoadDelay: 3000
+				lat: 48.14,
+				lon: 11.58,
+				showHumidity: "feelslike",
+				weatherProvider: "openweathermap",
+				apiKey: "test-api-key"
 			}
 		}
 	]
-});
+};
 
 /*************** DO NOT EDIT THE LINE BELOW ***************/
 if (typeof module !== "undefined") {

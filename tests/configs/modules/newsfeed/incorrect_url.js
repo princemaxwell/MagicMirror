@@ -1,8 +1,6 @@
-/* Magic Mirror Test config newsfeed module
- *
- * MIT Licensed.
- */
-let config = {
+const config = {
+	address: "0.0.0.0",
+	ipWhitelist: [],
 	timeFormat: 12,
 
 	modules: [

@@ -1,9 +1,6 @@
-/* Magic Mirror Test config current weather compliments
- *
- * By rejas https://github.com/rejas
- * MIT Licensed.
- */
-let config = require(process.cwd() + "/tests/configs/default.js").configFactory({
+const config = {
+	address: "0.0.0.0",
+	ipWhitelist: [],
 	modules: [
 		{
 			module: "compliments",
@@ -12,20 +9,21 @@ let config = require(process.cwd() + "/tests/configs/default.js").configFactory(
 				compliments: {
 					snow: ["snow"]
 				},
-				updateInterval: 4000
+				updateInterval: 3000
 			}
 		},
 		{
 			module: "weather",
 			position: "bottom_bar",
 			config: {
-				location: "Munich",
-				apiKey: "fake key",
-				initialLoadDelay: 3000
+				lat: 48.14,
+				lon: 11.58,
+				weatherProvider: "openweathermap",
+				apiKey: "test-api-key"
 			}
 		}
 	]
-});
+};
 
 /*************** DO NOT EDIT THE LINE BELOW ***************/
 if (typeof module !== "undefined") {
